@@ -1,1 +1,12 @@
-
+{
+  "id": "{610F6611-F468-A237-1F58-0B43EF0239F2}",
+  "author": "MyKochbuch",
+  "name": "MyKochbuch",
+  "url": "",
+  "compatibility": {
+    "version": "7.0"
+  },
+  "version": "1.0",
+  "build": 1,
+  "date": 0
+}
