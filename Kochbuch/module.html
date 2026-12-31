@@ -1,1 +1,400 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MyKochbuch</title>
+  <style>
+    :root {
+      --bg: #121417;
+      --card: #1b1f24;
+      --card-2: #232830;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --accent-2: #fb923c;
+      --border: rgba(255,255,255,0.09);
+      --danger: #ef4444;
+      --ok: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-right: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input, select, button {
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 11px;
+      font-size: 0.9rem;
+    }
+    input { min-width: 180px; }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+    button:hover { background: var(--card-2); }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #111;
+    }
+    button.primary:hover { background: var(--accent-2); }
+    button.danger {
+      background: rgba(239,68,68,0.16);
+      border-color: rgba(239,68,68,0.4);
+      color: #fca5a5;
+    }
+    .import-box {
+      display: none;
+      gap: 8px;
+      margin-bottom: 12px;
+      background: var(--card);
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .import-box.open { display: flex; flex-wrap: wrap; }
+    .import-box input { flex: 1; min-width: 240px; }
+    .status {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+    }
+    .recipe-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .recipe-card:hover { border-color: var(--accent); }
+    .thumb {
+      height: 126px;
+      background: var(--card-2) center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      padding: 8px;
+    }
+    .badge {
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(4px);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+    }
+    .card-body { padding: 10px 12px; }
+    .card-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 6px; }
+    .meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 10px; }
+    .detail { display: none; }
+    .detail.open { display: block; }
+    .detail-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .detail-title { font-size: 1.35rem; font-weight: 700; margin: 0; flex: 1; }
+    .servings-ctrl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      padding: 4px 8px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.4fr);
+      gap: 14px;
+    }
+    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .panel h3 { margin: 0 0 10px; font-size: 1rem; }
+    ul.ing-list, ol.step-list { margin: 0; padding-left: 18px; }
+    ul.ing-list li, ol.step-list li { margin-bottom: 7px; line-height: 1.4; }
+    .step-done { opacity: 0.5; text-decoration: line-through; }
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 36px 12px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">🍳 MyKochbuch</div>
+    <input id="searchInput" type="search" placeholder="Rezept oder Zutat suchen..." />
+    <select id="sourceFilter">
+      <option value="all">Alle Quellen</option>
+      <option value="chefkoch">Chefkoch</option>
+      <option value="manual">Manuell</option>
+    </select>
+    <button class="primary" id="toggleImportBtn">+ Chefkoch</button>
+  </div>
 
+  <div class="import-box" id="importBox">
+    <input id="importUrl" type="url" placeholder="https://www.chefkoch.de/rezepte/..." />
+    <button class="primary" id="runImportBtn">Importieren</button>
+  </div>
+
+  <div class="status" id="statusBar">Lade Kochbuch...</div>
+
+  <div id="listView">
+    <div class="grid" id="recipeGrid"></div>
+    <div class="empty" id="emptyState" style="display:none;">Noch keine Rezepte vorhanden. Klicke auf <b>+ Chefkoch</b> zum Importieren.</div>
+  </div>
+
+  <div class="detail" id="detailView">
+    <div class="detail-header">
+      <button id="backBtn">← Übersicht</button>
+      <h2 class="detail-title" id="detailTitle"></h2>
+      <div class="servings-ctrl">
+        <button id="servingsMinus">-</button>
+        <span id="servingsLabel">4 Portionen</span>
+        <button id="servingsPlus">+</button>
+      </div>
+      <button class="danger" id="deleteBtn">Löschen</button>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h3>Zutaten</h3>
+        <ul class="ing-list" id="ingredientsList"></ul>
+      </div>
+      <div class="panel">
+        <h3>Zubereitung</h3>
+        <ol class="step-list" id="stepsList"></ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let recipes = [];
+    let currentRecipe = null;
+    let currentServings = 4;
+
+    function callSymcon(action, payload = {}) {
+      return new Promise((resolve) => {
+        if (typeof window.ipsMessage === 'function') {
+          const reqId = Math.random().toString(36).slice(2);
+          const handler = (event) => {
+            try {
+              const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+              if (data && data.reqId === reqId) {
+                window.removeEventListener('message', handler);
+                resolve(data.result || { ok: false, error: 'Leere Antwort' });
+              }
+            } catch (_) {}
+          };
+          window.addEventListener('message', handler);
+          window.ipsMessage(JSON.stringify({ reqId, action, payload }));
+        } else {
+          resolve({ ok: false, error: 'Kein IP-Symcon-Bridge-Kontext' });
+        }
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function formatAmount(amount, baseServings, targetServings) {
+      if (amount === null || amount === undefined || amount === '') return '';
+      const num = parseFloat(amount);
+      if (Number.isNaN(num)) return '';
+      const factor = baseServings > 0 ? (targetServings / baseServings) : 1;
+      const scaled = num * factor;
+      return (Math.round(scaled * 100) / 100).toString().replace('.', ',');
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById('recipeGrid');
+      const empty = document.getElementById('emptyState');
+      grid.innerHTML = '';
+
+      if (!recipes.length) {
+        empty.style.display = 'block';
+        return;
+      }
+      empty.style.display = 'none';
+
+      for (const r of recipes) {
+        const card = document.createElement('div');
+        card.className = 'recipe-card';
+        const imgStyle = r.image_path ? `style="background-image:url('${escapeHtml(r.image_path)}')"` : '';
+        card.innerHTML = `
+          <div class="thumb" ${imgStyle}>
+            <span class="badge">${escapeHtml(r.source_type || 'manual')}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(r.title)}</div>
+            <div class="meta">
+              <span>${r.servings_base} Port.</span>
+              <span>${r.ingredient_count ?? 0} Zutaten</span>
+              <span>${r.step_count ?? 0} Schritte</span>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => openDetail(r.id));
+        grid.appendChild(card);
+      }
+    }
+
+    async function openDetail(id) {
+      const res = await callSymcon('get', { id });
+      if (!res.ok || !res.recipe) {
+        document.getElementById('statusBar').textContent = res.error || 'Fehler beim Laden';
+        return;
+      }
+      currentRecipe = res.recipe;
+      currentServings = parseInt(currentRecipe.servings_base, 10) || 4;
+      renderDetail();
+      document.getElementById('listView').style.display = 'none';
+      document.getElementById('detailView').classList.add('open');
+    }
+
+    function renderDetail() {
+      if (!currentRecipe) return;
+      document.getElementById('detailTitle').textContent = currentRecipe.title;
+      document.getElementById('servingsLabel').textContent = `${currentServings} Portionen`;
+
+      const base = parseInt(currentRecipe.servings_base, 10) || 4;
+      const ingUl = document.getElementById('ingredientsList');
+      ingUl.innerHTML = '';
+      for (const ing of (currentRecipe.ingredients || [])) {
+        const amt = formatAmount(ing.amount, base, currentServings);
+        const unit = ing.unit ? ` ${escapeHtml(ing.unit)}` : '';
+        const li = document.createElement('li');
+        li.textContent = `${amt ? amt + unit + ' ' : ''}${ing.name}`.trim();
+        ingUl.appendChild(li);
+      }
+
+      const stepOl = document.getElementById('stepsList');
+      stepOl.innerHTML = '';
+      for (const st of (currentRecipe.steps || [])) {
+        const li = document.createElement('li');
+        li.textContent = st.instruction;
+        li.addEventListener('click', () => li.classList.toggle('step-done'));
+        stepOl.appendChild(li);
+      }
+    }
+
+    async function loadList() {
+      const search = document.getElementById('searchInput').value.trim();
+      const source = document.getElementById('sourceFilter').value;
+      const res = await callSymcon('list', { search, source });
+      if (res.ok) {
+        recipes = res.recipes || [];
+        if (res.status) document.getElementById('statusBar').textContent = res.status;
+        renderGrid();
+      } else {
+        document.getElementById('statusBar').textContent = res.error || 'DB-Fehler';
+      }
+    }
+
+    document.getElementById('toggleImportBtn').addEventListener('click', () => {
+      document.getElementById('importBox').classList.toggle('open');
+    });
+
+    document.getElementById('runImportBtn').addEventListener('click', async () => {
+      const url = document.getElementById('importUrl').value.trim();
+      if (!url) return;
+      document.getElementById('statusBar').textContent = 'Importiere von Chefkoch...';
+      const res = await callSymcon('import', { url });
+      if (res.ok) {
+        recipes = res.recipes || recipes;
+        document.getElementById('importUrl').value = '';
+        document.getElementById('importBox').classList.remove('open');
+        document.getElementById('statusBar').textContent = res.status || 'Import erfolgreich';
+        renderGrid();
+      } else {
+        document.getElementById('statusBar').textContent = 'Fehler: ' + (res.error || 'Import fehlgeschlagen');
+      }
+    });
+
+    document.getElementById('backBtn').addEventListener('click', () => {
+      document.getElementById('detailView').classList.remove('open');
+      document.getElementById('listView').style.display = 'block';
+      currentRecipe = null;
+      loadList();
+    });
+
+    document.getElementById('servingsMinus').addEventListener('click', () => {
+      if (currentServings > 1) { currentServings--; renderDetail(); }
+    });
+    document.getElementById('servingsPlus').addEventListener('click', () => {
+      currentServings++; renderDetail();
+    });
+
+    document.getElementById('deleteBtn').addEventListener('click', async () => {
+      if (!currentRecipe) return;
+      const res = await callSymcon('delete', { id: currentRecipe.id });
+      if (res.ok) {
+        recipes = res.recipes || [];
+        document.getElementById('detailView').classList.remove('open');
+        document.getElementById('listView').style.display = 'block';
+        currentRecipe = null;
+        renderGrid();
+      }
+    });
+
+    document.getElementById('searchInput').addEventListener('input', loadList);
+    document.getElementById('sourceFilter').addEventListener('change', loadList);
+
+    window.addEventListener('message', (event) => {
+      try {
+        const msg = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
+        if (msg && msg.type === 'state') {
+          recipes = msg.recipes || [];
+          if (msg.status) document.getElementById('statusBar').textContent = msg.status;
+          if (!currentRecipe) renderGrid();
+        }
+      } catch (_) {}
+    });
+
+    loadList();
+  </script>
+</body>
+</html>
