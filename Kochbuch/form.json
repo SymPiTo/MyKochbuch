@@ -1,1 +1,51 @@
-
+{
+  "elements": [
+    {
+      "type": "ExpansionPanel",
+      "caption": "MariaDB / LXC 208",
+      "expanded": true,
+      "items": [
+        { "type": "ValidationTextBox", "name": "DBHost", "caption": "Host / IP" },
+        { "type": "NumberSpinner", "name": "DBPort", "caption": "Port", "minimum": 1, "maximum": 65535 },
+        { "type": "ValidationTextBox", "name": "DBName", "caption": "Datenbank" },
+        { "type": "ValidationTextBox", "name": "DBUser", "caption": "Benutzer" },
+        { "type": "PasswordTextBox", "name": "DBPassword", "caption": "Passwort" }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Chefkoch Import",
+      "expanded": true,
+      "items": [
+        { "type": "ValidationTextBox", "name": "ChefkochURL", "caption": "Chefkoch Rezept-URL" },
+        { "type": "CheckBox", "name": "OverwriteExisting", "caption": "Bestehendes Rezept aktualisieren" },
+        {
+          "type": "Button",
+          "caption": "Rezept jetzt importieren",
+          "onClick": "MK_ImportChefkoch($id, $ChefkochURL);"
+        }
+      ]
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Wartung & Test",
+      "expanded": false,
+      "items": [
+        {
+          "type": "Button",
+          "caption": "DB-Verbindung testen",
+          "onClick": "echo MK_TestConnection($id) ? 'OK' : 'Fehler';"
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "type": "TestCenter"
+    }
+  ],
+  "status": [
+    { "code": 102, "icon": "active", "caption": "Aktiv" },
+    { "code": 201, "icon": "error", "caption": "DB-Verbindung fehlgeschlagen" }
+  ]
+}
