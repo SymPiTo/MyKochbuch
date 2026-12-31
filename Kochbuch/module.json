@@ -2,7 +2,7 @@
   "id": "{5AEC1A91-C7CB-B3B8-BE0A-06F3C9E45210}",
   "name": "MyKochbuch",
   "type": 3,
-  "vendor": "MyKochbuch",
+  "vendor": "PiTo",
   "aliases": ["Kochbuch"],
   "parentRequirements": [],
   "childRequirements": [],
