@@ -1,1 +1,9 @@
-
+{
+  "translations": {
+    "de": {
+      "MariaDB / LXC 208": "MariaDB / LXC 208",
+      "Chefkoch Import": "Chefkoch Import",
+      "Rezept jetzt importieren": "Rezept jetzt importieren"
+    }
+  }
+}
