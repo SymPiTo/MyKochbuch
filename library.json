@@ -4,9 +4,9 @@
   "name": "MyKochbuch",
   "url": "https://github.com/SymPiTo/MyKochbuch.git",
   "compatibility": {
-    "version": "7.0"
+    "version": "9.1"
   },
   "version": "1.0",
   "build": 1,
-  "date": 0
+  "date": 20270101
 }

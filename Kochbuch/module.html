@@ -6,395 +6,961 @@
   <title>MyKochbuch</title>
   <style>
     :root {
-      --bg: #121417;
-      --card: #1b1f24;
-      --card-2: #232830;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #f97316;
-      --accent-2: #fb923c;
-      --border: rgba(255,255,255,0.09);
-      --danger: #ef4444;
-      --ok: #22c55e;
+      --mk-bg: #eef7f6;
+      --mk-surface: #ffffff;
+      --mk-surface-soft: #e3f2f0;
+      --mk-text: #102a2c;
+      --mk-muted: #4b6b6e;
+      --mk-teal: #0f766e;
+      --mk-teal-dark: #115e59;
+      --mk-border: rgba(15, 118, 110, 0.18);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 14px;
+      padding: 18px;
+      background: var(--mk-bg);
+      color: var(--mk-text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
-    .topbar {
+
+    .mk-header {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
-      margin-bottom: 12px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-right: auto;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    input, select, button {
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 11px;
-      font-size: 0.9rem;
-    }
-    input { min-width: 180px; }
-    button {
-      cursor: pointer;
-      font-weight: 600;
-      transition: background 0.15s ease, transform 0.05s ease;
-    }
-    button:hover { background: var(--card-2); }
-    button:active { transform: scale(0.98); }
-    button.primary {
-      background: var(--accent);
-      border-color: transparent;
-      color: #111;
-    }
-    button.primary:hover { background: var(--accent-2); }
-    button.danger {
-      background: rgba(239,68,68,0.16);
-      border-color: rgba(239,68,68,0.4);
-      color: #fca5a5;
-    }
-    .import-box {
-      display: none;
-      gap: 8px;
-      margin-bottom: 12px;
-      background: var(--card);
-      padding: 10px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-    }
-    .import-box.open { display: flex; flex-wrap: wrap; }
-    .import-box input { flex: 1; min-width: 240px; }
-    .status {
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      justify-content: space-between;
       gap: 12px;
+      margin-bottom: 12px;
+      padding: 14px 18px;
+      background: var(--mk-surface);
+      border: 1px solid var(--mk-border);
+      border-radius: 16px;
     }
-    .recipe-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
+
+    .mk-header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--mk-teal-dark);
     }
-    .recipe-card:hover { border-color: var(--accent); }
-    .thumb {
-      height: 126px;
-      background: var(--card-2) center/cover no-repeat;
-      display: flex;
-      align-items: flex-end;
-      padding: 8px;
-    }
-    .badge {
-      background: rgba(0,0,0,0.65);
-      backdrop-filter: blur(4px);
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-    }
-    .card-body { padding: 10px 12px; }
-    .card-title { font-weight: 700; font-size: 0.96rem; margin-bottom: 6px; }
-    .meta { font-size: 0.78rem; color: var(--muted); display: flex; gap: 10px; }
-    .detail { display: none; }
-    .detail.open { display: block; }
-    .detail-header {
+
+    .mk-toolbar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-bottom: 12px;
     }
-    .detail-title { font-size: 1.35rem; font-weight: 700; margin: 0; flex: 1; }
-    .servings-ctrl {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--card);
-      padding: 4px 8px;
+
+    .mk-search {
+      padding: 8px 12px;
+      border: 1px solid var(--mk-border);
       border-radius: 10px;
-      border: 1px solid var(--border);
+      background: var(--mk-surface-soft);
+      color: var(--mk-text);
+      font-size: 0.95rem;
+      min-width: 220px;
     }
-    .two-col {
+
+    .mk-btn {
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: var(--mk-teal);
+      color: #ffffff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mk-btn:hover { background: var(--mk-teal-dark); }
+
+    .mk-categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .mk-chip {
+      border: 1px solid var(--mk-border);
+      background: var(--mk-surface);
+      color: var(--mk-teal-dark);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mk-chip.active {
+      background: var(--mk-teal);
+      color: #ffffff;
+      border-color: var(--mk-teal);
+    }
+
+    .mk-grid {
       display: grid;
-      grid-template-columns: minmax(240px, 1fr) minmax(280px, 1.4fr);
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
     }
-    @media (max-width: 720px) { .two-col { grid-template-columns: 1fr; } }
-    .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
+
+    .mk-card {
+      display: flex;
+      flex-direction: column;
+      background: var(--mk-surface);
+      border: 1px solid var(--mk-border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .panel h3 { margin: 0 0 10px; font-size: 1rem; }
-    ul.ing-list, ol.step-list { margin: 0; padding-left: 18px; }
-    ul.ing-list li, ol.step-list li { margin-bottom: 7px; line-height: 1.4; }
-    .step-done { opacity: 0.5; text-decoration: line-through; }
-    .empty {
+
+    .mk-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--mk-teal);
+    }
+
+    .mk-thumb-wrap {
+      width: 100%;
+      height: 175px;
+      background: var(--mk-surface-soft);
+      overflow: hidden;
+    }
+
+    .mk-thumb-wrap img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mk-card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mk-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .mk-title {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--mk-teal-dark);
+    }
+
+    .mk-badge {
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--mk-surface-soft);
+      color: var(--mk-teal-dark);
+      border: 1px solid var(--mk-border);
+    }
+
+    .mk-meta {
+      font-size: 0.85rem;
+      color: var(--mk-muted);
+    }
+
+    .mk-empty {
+      padding: 32px;
       text-align: center;
-      color: var(--muted);
-      padding: 36px 12px;
-      background: var(--card);
-      border-radius: 14px;
-      border: 1px dashed var(--border);
+      background: var(--mk-surface);
+      border: 1px solid var(--mk-border);
+      border-radius: 16px;
+      color: var(--mk-muted);
+    }
+
+    .mk-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 42, 44, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 999;
+    }
+
+    .mk-modal-backdrop.open { display: flex; }
+
+    .mk-modal {
+      width: min(820px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--mk-surface);
+      border-radius: 18px;
+      padding: 24px;
+      border: 1px solid var(--mk-border);
+    }
+
+    .mk-modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mk-modal h2 {
+      margin: 0;
+      color: var(--mk-teal-dark);
+      font-size: 1.45rem;
+    }
+
+    .mk-modal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 0 0 auto;
+    }
+
+    .mk-video-btn {
+      border: 1px solid var(--mk-teal);
+      background: var(--mk-teal);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 7px 13px;
+      cursor: pointer;
+      font-weight: 600;
+      display: none;
+    }
+
+    .mk-video-btn.visible { display: inline-flex; align-items: center; }
+
+    .mk-video-btn.active {
+      background: var(--mk-teal-dark);
+      box-shadow: inset 0 0 0 1px #ffffff;
+    }
+
+    .mk-close {
+      border: 1px solid var(--mk-border);
+      background: var(--mk-surface-soft);
+      color: var(--mk-text);
+      border-radius: 10px;
+      padding: 7px 13px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .mk-media-stage {
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      background: var(--mk-surface-soft);
+    }
+
+    .mk-modal-img {
+      display: block;
+      width: 100%;
+      max-height: 320px;
+      object-fit: cover;
+    }
+
+    .mk-modal-video-wrap {
+      display: none;
+      width: 100%;
+      background: #0b191a;
+    }
+
+    .mk-modal-video-wrap.open { display: block; }
+
+    .mk-modal-video,
+    .mk-modal-iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+    }
+
+    .mk-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .mk-servings-bar,
+    .mk-category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--mk-surface-soft);
+      border: 1px solid var(--mk-border);
+      flex: 1 1 280px;
+    }
+
+    .mk-bar-label {
+      font-weight: 600;
+      color: var(--mk-teal-dark);
+      margin-right: auto;
+    }
+
+    .mk-step-btn {
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--mk-border);
+      border-radius: 10px;
+      background: var(--mk-surface);
+      color: var(--mk-teal-dark);
+      font-size: 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mk-step-btn:hover {
+      background: var(--mk-teal);
+      color: #ffffff;
+    }
+
+    .mk-servings-value {
+      min-width: 96px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .mk-reset-btn {
+      border: 1px solid var(--mk-border);
+      background: var(--mk-surface);
+      color: var(--mk-muted);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .mk-select {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--mk-border);
+      background: var(--mk-surface);
+      color: var(--mk-text);
+      font-size: 0.98rem;
+      font-weight: 600;
+    }
+
+    .mk-section-title {
+      margin: 20px 0 8px;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--mk-teal-dark);
+      border-bottom: 1px solid var(--mk-border);
+      padding-bottom: 4px;
+    }
+
+    .mk-pre {
+      margin: 0;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 1.15rem;
+      line-height: 1.75;
+      color: var(--mk-text);
+    }
+
+    .mk-ing-group { margin-bottom: 12px; }
+
+    .mk-ing-group-title {
+      font-weight: 700;
+      color: var(--mk-teal-dark);
+      margin-bottom: 4px;
+      font-size: 1.08rem;
+    }
+
+    .mk-ing-list {
+      margin: 0;
+      padding-left: 22px;
+      font-size: 1.15rem;
+      line-height: 1.75;
+    }
+
+    .mk-source-text {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.5;
+      color: var(--mk-muted);
+    }
+
+    .mk-link {
+      color: var(--mk-teal-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      word-break: break-all;
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="brand">🍳 MyKochbuch</div>
-    <input id="searchInput" type="search" placeholder="Rezept oder Zutat suchen..." />
-    <select id="sourceFilter">
-      <option value="all">Alle Quellen</option>
-      <option value="chefkoch">Chefkoch</option>
-      <option value="manual">Manuell</option>
-    </select>
-    <button class="primary" id="toggleImportBtn">+ Chefkoch</button>
-  </div>
-
-  <div class="import-box" id="importBox">
-    <input id="importUrl" type="url" placeholder="https://www.chefkoch.de/rezepte/..." />
-    <button class="primary" id="runImportBtn">Importieren</button>
-  </div>
-
-  <div class="status" id="statusBar">Lade Kochbuch...</div>
-
-  <div id="listView">
-    <div class="grid" id="recipeGrid"></div>
-    <div class="empty" id="emptyState" style="display:none;">Noch keine Rezepte vorhanden. Klicke auf <b>+ Chefkoch</b> zum Importieren.</div>
-  </div>
-
-  <div class="detail" id="detailView">
-    <div class="detail-header">
-      <button id="backBtn">← Übersicht</button>
-      <h2 class="detail-title" id="detailTitle"></h2>
-      <div class="servings-ctrl">
-        <button id="servingsMinus">-</button>
-        <span id="servingsLabel">4 Portionen</span>
-        <button id="servingsPlus">+</button>
-      </div>
-      <button class="danger" id="deleteBtn">Löschen</button>
+  <header class="mk-header">
+    <h1>MyKochbuch</h1>
+    <div class="mk-toolbar">
+      <input id="mk-search" class="mk-search" type="search" placeholder="Rezept suchen..." />
+      <button id="mk-reload" class="mk-btn" type="button">Aktualisieren</button>
     </div>
+  </header>
 
-    <div class="two-col">
-      <div class="panel">
-        <h3>Zutaten</h3>
-        <ul class="ing-list" id="ingredientsList"></ul>
+  <nav id="mk-categories" class="mk-categories" aria-label="Kategorien"></nav>
+
+  <main id="mk-grid" class="mk-grid"></main>
+
+  <div id="mk-modal-backdrop" class="mk-modal-backdrop" role="dialog" aria-modal="true">
+    <div class="mk-modal">
+      <div class="mk-modal-top">
+        <h2 id="mk-modal-title"></h2>
+        <div class="mk-modal-actions">
+          <button id="mk-modal-video-btn" class="mk-video-btn" type="button">Video</button>
+          <button id="mk-modal-close" class="mk-close" type="button">Schliessen</button>
+        </div>
       </div>
-      <div class="panel">
-        <h3>Zubereitung</h3>
-        <ol class="step-list" id="stepsList"></ol>
+
+      <div id="mk-media-stage" class="mk-media-stage">
+        <img id="mk-modal-img" class="mk-modal-img" alt="" loading="lazy" decoding="async" />
+        <div id="mk-modal-video-wrap" class="mk-modal-video-wrap"></div>
       </div>
+
+      <div id="mk-modal-meta" class="mk-meta"></div>
+
+      <div class="mk-controls-row">
+        <div class="mk-servings-bar">
+          <span class="mk-bar-label">Portionen</span>
+          <button id="mk-servings-minus" class="mk-step-btn" type="button" aria-label="Portionen verringern">-</button>
+          <span id="mk-servings-value" class="mk-servings-value">4 Portionen</span>
+          <button id="mk-servings-plus" class="mk-step-btn" type="button" aria-label="Portionen erhöhen">+</button>
+          <button id="mk-servings-reset" class="mk-reset-btn" type="button">Standard</button>
+        </div>
+
+        <div class="mk-category-bar">
+          <label for="mk-modal-category" class="mk-bar-label">Kategorie</label>
+          <select id="mk-modal-category" class="mk-select"></select>
+        </div>
+      </div>
+
+      <div class="mk-section-title">Zutaten</div>
+      <div id="mk-modal-ingredients"></div>
+
+      <div class="mk-section-title">Zubereitung</div>
+      <pre id="mk-modal-instructions" class="mk-pre"></pre>
+
+      <div class="mk-section-title">Quelle</div>
+      <div id="mk-modal-source" class="mk-source-text">Keine Quelle hinterlegt.</div>
     </div>
   </div>
 
   <script>
-    let recipes = [];
-    let currentRecipe = null;
-    let currentServings = 4;
+    const MK_DEFAULT_IMAGE_BASE = '/hook/mykochbuch-img';
+    const MK_DEFAULT_CATEGORIES = ['Essen', 'Backen', 'Eis', 'Brot'];
 
-    function callSymcon(action, payload = {}) {
-      return new Promise((resolve) => {
-        if (typeof window.ipsMessage === 'function') {
-          const reqId = Math.random().toString(36).slice(2);
-          const handler = (event) => {
-            try {
-              const data = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-              if (data && data.reqId === reqId) {
-                window.removeEventListener('message', handler);
-                resolve(data.result || { ok: false, error: 'Leere Antwort' });
-              }
-            } catch (_) {}
-          };
-          window.addEventListener('message', handler);
-          window.ipsMessage(JSON.stringify({ reqId, action, payload }));
+    let state = {
+      imageBaseUrl: MK_DEFAULT_IMAGE_BASE,
+      categories: [...MK_DEFAULT_CATEGORIES],
+      recipes: [],
+      filter: '',
+      category: 'Alle',
+      activeRecipe: null,
+      baseServings: 4,
+      targetServings: 4,
+      showingVideo: false,
+      lastPayloadSignature: ''
+    };
+
+    function sanitizeCategories(list) {
+      if (!Array.isArray(list)) return [...MK_DEFAULT_CATEGORIES];
+      const out = [];
+      const seen = new Set();
+      for (const item of list) {
+        const name = String(item || '').trim().replace(/\s+/g, ' ');
+        if (!name || name.toLowerCase() === 'alle') continue;
+        const key = name.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        out.push(name);
+      }
+      return out.length > 0 ? out : [...MK_DEFAULT_CATEGORIES];
+    }
+
+    function normalizeCategory(value) {
+      const clean = String(value || '').trim().toLowerCase();
+      const found = state.categories.find((c) => c.toLowerCase() === clean);
+      return found || state.categories[0] || 'Essen';
+    }
+
+    function btnLabelMatchesActive(label) {
+      return label.toLowerCase() === String(state.category || 'Alle').toLowerCase();
+    }
+
+    function renderCategoryControls() {
+      const nav = document.getElementById('mk-categories');
+      nav.innerHTML = '';
+
+      const allLabels = ['Alle', ...state.categories];
+      if (state.category !== 'Alle' && !state.categories.some((c) => c.toLowerCase() === state.category.toLowerCase())) {
+        state.category = 'Alle';
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const label of allLabels) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'mk-chip' + (btnLabelMatchesActive(label) ? ' active' : '');
+        btn.dataset.category = label;
+        btn.textContent = label;
+        btn.addEventListener('click', () => {
+          state.category = label;
+          renderCategoryControls();
+          renderGrid();
+        });
+        frag.appendChild(btn);
+      }
+      nav.appendChild(frag);
+
+      const select = document.getElementById('mk-modal-category');
+      const currentVal = state.activeRecipe ? normalizeCategory(state.activeRecipe.category) : (state.categories[0] || 'Essen');
+      select.innerHTML = '';
+      for (const cat of state.categories) {
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = cat;
+        select.appendChild(opt);
+      }
+      select.value = currentVal;
+    }
+
+    function getBaseServings(recipe) {
+      const num = Number(recipe?.servings_base ?? recipe?.servings ?? 4);
+      return Number.isFinite(num) && num > 0 ? Math.round(num) : 4;
+    }
+
+    function formatServingsLabel(count) {
+      return count === 1 ? '1 Portion' : `${count} Portionen`;
+    }
+
+    function formatAmount(value) {
+      if (value === null || value === undefined || !Number.isFinite(value)) return '';
+      const rounded = Math.round(value * 100) / 100;
+      return String(rounded).replace('.', ',');
+    }
+
+    function buildMetaParts(recipe, currentServings) {
+      const parts = [];
+      const base = getBaseServings(recipe);
+      const shown = currentServings ?? base;
+      parts.push(shown === base ? formatServingsLabel(shown) : `${formatServingsLabel(shown)} (Basis: ${base})`);
+      parts.push(normalizeCategory(recipe?.category));
+      if (recipe?.source_type) parts.push(`Quelle: ${recipe.source_type}`);
+      return parts;
+    }
+
+    function resolveRecipeImageUrl(recipe, imageBaseUrl) {
+      const raw = ((recipe && (recipe.image_url || recipe.image_path)) || '').trim();
+      if (!raw) return '';
+      if (/^https?:\/\//i.test(raw)) return raw;
+
+      const base = (imageBaseUrl || MK_DEFAULT_IMAGE_BASE).replace(/\/+$/, '');
+      const cleanPath = raw.split('?')[0];
+      const fileName = cleanPath.split('/').pop();
+      if (!fileName) return '';
+
+      return `${base}/${encodeURIComponent(fileName)}`;
+    }
+
+    function buildVideoEmbedUrl(rawUrl) {
+      const url = String(rawUrl || '').trim();
+      if (!url) return null;
+
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return { kind: 'iframe', src: `https://www.youtube-nocookie.com/embed/${ytMatch[1]}?rel=0` };
+      }
+
+      const vimeoMatch = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch) {
+        return { kind: 'iframe', src: `https://player.vimeo.com/video/${vimeoMatch[1]}` };
+      }
+
+      if (/^https?:\/\//i.test(url) || url.startsWith('/')) {
+        return { kind: 'video', src: url };
+      }
+
+      return null;
+    }
+
+    function clearModalVideo() {
+      const wrap = document.getElementById('mk-modal-video-wrap');
+      const video = wrap.querySelector('video');
+      if (video) {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      }
+      wrap.innerHTML = '';
+      wrap.classList.remove('open');
+    }
+
+    function setModalMediaMode(showVideo) {
+      const recipe = state.activeRecipe;
+      const spec = buildVideoEmbedUrl(recipe?.video_url);
+      const videoBtn = document.getElementById('mk-modal-video-btn');
+      const img = document.getElementById('mk-modal-img');
+      const wrap = document.getElementById('mk-modal-video-wrap');
+      const stage = document.getElementById('mk-media-stage');
+      const hasImage = Boolean(img.getAttribute('src'));
+
+      if (!spec) {
+        state.showingVideo = false;
+        clearModalVideo();
+        videoBtn.classList.remove('visible', 'active');
+        img.style.display = hasImage ? 'block' : 'none';
+        stage.style.display = hasImage ? 'block' : 'none';
+        return;
+      }
+
+      videoBtn.classList.add('visible');
+
+      if (showVideo) {
+        state.showingVideo = true;
+        videoBtn.classList.add('active');
+        videoBtn.textContent = 'Bild';
+        img.style.display = 'none';
+        stage.style.display = 'block';
+
+        wrap.innerHTML = '';
+        if (spec.kind === 'iframe') {
+          const iframe = document.createElement('iframe');
+          iframe.className = 'mk-modal-iframe';
+          iframe.src = spec.src;
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          wrap.appendChild(iframe);
         } else {
-          resolve({ ok: false, error: 'Kein IP-Symcon-Bridge-Kontext' });
+          const video = document.createElement('video');
+          video.className = 'mk-modal-video';
+          video.src = spec.src;
+          video.controls = true;
+          video.preload = 'metadata';
+          video.playsInline = true;
+          wrap.appendChild(video);
         }
-      });
+        wrap.classList.add('open');
+      } else {
+        state.showingVideo = false;
+        videoBtn.classList.remove('active');
+        videoBtn.textContent = 'Video';
+        clearModalVideo();
+        img.style.display = hasImage ? 'block' : 'none';
+        stage.style.display = hasImage ? 'block' : 'none';
+      }
     }
 
-    function escapeHtml(str) {
-      return String(str ?? '').replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
+    function closeModal() {
+      state.showingVideo = false;
+      clearModalVideo();
+      document.getElementById('mk-modal-backdrop').classList.remove('open');
     }
 
-    function formatAmount(amount, baseServings, targetServings) {
-      if (amount === null || amount === undefined || amount === '') return '';
-      const num = parseFloat(amount);
-      if (Number.isNaN(num)) return '';
-      const factor = baseServings > 0 ? (targetServings / baseServings) : 1;
-      const scaled = num * factor;
-      return (Math.round(scaled * 100) / 100).toString().replace('.', ',');
+    function renderModalIngredients() {
+      const container = document.getElementById('mk-modal-ingredients');
+      container.innerHTML = '';
+
+      const recipe = state.activeRecipe;
+      if (!recipe) return;
+
+      const factor = state.baseServings > 0 ? state.targetServings / state.baseServings : 1;
+      const items = Array.isArray(recipe.ingredient_items) ? recipe.ingredient_items : [];
+
+      if (items.length === 0) {
+        const pre = document.createElement('pre');
+        pre.className = 'mk-pre';
+        pre.textContent = recipe.ingredients && String(recipe.ingredients).trim() !== ''
+          ? recipe.ingredients
+          : 'Keine Zutaten hinterlegt.';
+        container.appendChild(pre);
+        return;
+      }
+
+      const groups = new Map();
+      for (const item of items) {
+        const groupName = (item.group_name || '').trim();
+        if (!groups.has(groupName)) groups.set(groupName, []);
+        groups.get(groupName).push(item);
+      }
+
+      const frag = document.createDocumentFragment();
+      for (const [groupName, groupItems] of groups.entries()) {
+        const groupWrap = document.createElement('div');
+        groupWrap.className = 'mk-ing-group';
+
+        if (groupName) {
+          const title = document.createElement('div');
+          title.className = 'mk-ing-group-title';
+          title.textContent = groupName;
+          groupWrap.appendChild(title);
+        }
+
+        const ul = document.createElement('ul');
+        ul.className = 'mk-ing-list';
+
+        for (const item of groupItems) {
+          const li = document.createElement('li');
+          const rawAmount = item.amount !== null && item.amount !== undefined && item.amount !== ''
+            ? Number(item.amount)
+            : null;
+          const scaledAmount = rawAmount !== null && Number.isFinite(rawAmount)
+            ? formatAmount(rawAmount * factor)
+            : '';
+          const unit = (item.unit || '').trim();
+          const name = (item.name || '').trim();
+          li.textContent = [scaledAmount, unit, name].filter(Boolean).join(' ');
+          ul.appendChild(li);
+        }
+
+        groupWrap.appendChild(ul);
+        frag.appendChild(groupWrap);
+      }
+      container.appendChild(frag);
+    }
+
+    function updateModalServingsUI() {
+      if (!state.activeRecipe) return;
+      document.getElementById('mk-servings-value').textContent = formatServingsLabel(state.targetServings);
+      document.getElementById('mk-modal-meta').textContent = buildMetaParts(
+        state.activeRecipe,
+        state.targetServings
+      ).join(' · ');
+      renderModalIngredients();
     }
 
     function renderGrid() {
-      const grid = document.getElementById('recipeGrid');
-      const empty = document.getElementById('emptyState');
+      const grid = document.getElementById('mk-grid');
+      const query = state.filter.trim().toLowerCase();
+
+      const filtered = state.recipes.filter((r) => {
+        const cat = normalizeCategory(r.category);
+        if (state.category !== 'Alle' && cat.toLowerCase() !== state.category.toLowerCase()) return false;
+        if (!query) return true;
+        const ingText = Array.isArray(r.ingredient_items)
+          ? r.ingredient_items.map((i) => i.name || '').join(' ').toLowerCase()
+          : String(r.ingredients || '').toLowerCase();
+        return (
+          (r.title || '').toLowerCase().includes(query) ||
+          cat.toLowerCase().includes(query) ||
+          ingText.includes(query)
+        );
+      });
+
       grid.innerHTML = '';
 
-      if (!recipes.length) {
-        empty.style.display = 'block';
+      if (filtered.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'mk-empty';
+        empty.textContent = 'Keine Rezepte gefunden.';
+        grid.appendChild(empty);
         return;
       }
-      empty.style.display = 'none';
 
-      for (const r of recipes) {
-        const card = document.createElement('div');
-        card.className = 'recipe-card';
-        const imgStyle = r.image_path ? `style="background-image:url('${escapeHtml(r.image_path)}')"` : '';
-        card.innerHTML = `
-          <div class="thumb" ${imgStyle}>
-            <span class="badge">${escapeHtml(r.source_type || 'manual')}</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${escapeHtml(r.title)}</div>
-            <div class="meta">
-              <span>${r.servings_base} Port.</span>
-              <span>${r.ingredient_count ?? 0} Zutaten</span>
-              <span>${r.step_count ?? 0} Schritte</span>
-            </div>
-          </div>
-        `;
-        card.addEventListener('click', () => openDetail(r.id));
-        grid.appendChild(card);
-      }
-    }
+      const frag = document.createDocumentFragment();
+      for (const recipe of filtered) {
+        const card = document.createElement('article');
+        card.className = 'mk-card';
+        card.addEventListener('click', () => openModal(recipe));
 
-    async function openDetail(id) {
-      const res = await callSymcon('get', { id });
-      if (!res.ok || !res.recipe) {
-        document.getElementById('statusBar').textContent = res.error || 'Fehler beim Laden';
-        return;
-      }
-      currentRecipe = res.recipe;
-      currentServings = parseInt(currentRecipe.servings_base, 10) || 4;
-      renderDetail();
-      document.getElementById('listView').style.display = 'none';
-      document.getElementById('detailView').classList.add('open');
-    }
+        const imgUrl = resolveRecipeImageUrl(recipe, state.imageBaseUrl);
+        if (imgUrl) {
+          const wrap = document.createElement('div');
+          wrap.className = 'mk-thumb-wrap';
 
-    function renderDetail() {
-      if (!currentRecipe) return;
-      document.getElementById('detailTitle').textContent = currentRecipe.title;
-      document.getElementById('servingsLabel').textContent = `${currentServings} Portionen`;
+          const img = document.createElement('img');
+          img.src = imgUrl;
+          img.alt = recipe.title || 'Rezeptbild';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.onerror = () => { wrap.style.display = 'none'; };
 
-      const base = parseInt(currentRecipe.servings_base, 10) || 4;
-      const ingUl = document.getElementById('ingredientsList');
-      ingUl.innerHTML = '';
-      for (const ing of (currentRecipe.ingredients || [])) {
-        const amt = formatAmount(ing.amount, base, currentServings);
-        const unit = ing.unit ? ` ${escapeHtml(ing.unit)}` : '';
-        const li = document.createElement('li');
-        li.textContent = `${amt ? amt + unit + ' ' : ''}${ing.name}`.trim();
-        ingUl.appendChild(li);
-      }
-
-      const stepOl = document.getElementById('stepsList');
-      stepOl.innerHTML = '';
-      for (const st of (currentRecipe.steps || [])) {
-        const li = document.createElement('li');
-        li.textContent = st.instruction;
-        li.addEventListener('click', () => li.classList.toggle('step-done'));
-        stepOl.appendChild(li);
-      }
-    }
-
-    async function loadList() {
-      const search = document.getElementById('searchInput').value.trim();
-      const source = document.getElementById('sourceFilter').value;
-      const res = await callSymcon('list', { search, source });
-      if (res.ok) {
-        recipes = res.recipes || [];
-        if (res.status) document.getElementById('statusBar').textContent = res.status;
-        renderGrid();
-      } else {
-        document.getElementById('statusBar').textContent = res.error || 'DB-Fehler';
-      }
-    }
-
-    document.getElementById('toggleImportBtn').addEventListener('click', () => {
-      document.getElementById('importBox').classList.toggle('open');
-    });
-
-    document.getElementById('runImportBtn').addEventListener('click', async () => {
-      const url = document.getElementById('importUrl').value.trim();
-      if (!url) return;
-      document.getElementById('statusBar').textContent = 'Importiere von Chefkoch...';
-      const res = await callSymcon('import', { url });
-      if (res.ok) {
-        recipes = res.recipes || recipes;
-        document.getElementById('importUrl').value = '';
-        document.getElementById('importBox').classList.remove('open');
-        document.getElementById('statusBar').textContent = res.status || 'Import erfolgreich';
-        renderGrid();
-      } else {
-        document.getElementById('statusBar').textContent = 'Fehler: ' + (res.error || 'Import fehlgeschlagen');
-      }
-    });
-
-    document.getElementById('backBtn').addEventListener('click', () => {
-      document.getElementById('detailView').classList.remove('open');
-      document.getElementById('listView').style.display = 'block';
-      currentRecipe = null;
-      loadList();
-    });
-
-    document.getElementById('servingsMinus').addEventListener('click', () => {
-      if (currentServings > 1) { currentServings--; renderDetail(); }
-    });
-    document.getElementById('servingsPlus').addEventListener('click', () => {
-      currentServings++; renderDetail();
-    });
-
-    document.getElementById('deleteBtn').addEventListener('click', async () => {
-      if (!currentRecipe) return;
-      const res = await callSymcon('delete', { id: currentRecipe.id });
-      if (res.ok) {
-        recipes = res.recipes || [];
-        document.getElementById('detailView').classList.remove('open');
-        document.getElementById('listView').style.display = 'block';
-        currentRecipe = null;
-        renderGrid();
-      }
-    });
-
-    document.getElementById('searchInput').addEventListener('input', loadList);
-    document.getElementById('sourceFilter').addEventListener('change', loadList);
-
-    window.addEventListener('message', (event) => {
-      try {
-        const msg = typeof event.data === 'string' ? JSON.parse(event.data) : event.data;
-        if (msg && msg.type === 'state') {
-          recipes = msg.recipes || [];
-          if (msg.status) document.getElementById('statusBar').textContent = msg.status;
-          if (!currentRecipe) renderGrid();
+          wrap.appendChild(img);
+          card.appendChild(wrap);
         }
-      } catch (_) {}
+
+        const body = document.createElement('div');
+        body.className = 'mk-card-body';
+
+        const top = document.createElement('div');
+        top.className = 'mk-card-top';
+
+        const title = document.createElement('h3');
+        title.className = 'mk-title';
+        title.textContent = recipe.title || 'Unbenanntes Rezept';
+
+        const badge = document.createElement('span');
+        badge.className = 'mk-badge';
+        badge.textContent = normalizeCategory(recipe.category);
+
+        top.appendChild(title);
+        top.appendChild(badge);
+
+        const meta = document.createElement('div');
+        meta.className = 'mk-meta';
+        meta.textContent = buildMetaParts(recipe).join(' · ');
+
+        body.appendChild(top);
+        body.appendChild(meta);
+        card.appendChild(body);
+        frag.appendChild(card);
+      }
+      grid.appendChild(frag);
+    }
+
+    function openModal(recipe) {
+      state.activeRecipe = recipe;
+      state.baseServings = getBaseServings(recipe);
+      state.targetServings = state.baseServings;
+      state.showingVideo = false;
+
+      document.getElementById('mk-modal-title').textContent = recipe.title || 'Rezept';
+      renderCategoryControls();
+
+      const img = document.getElementById('mk-modal-img');
+      const imgUrl = resolveRecipeImageUrl(recipe, state.imageBaseUrl);
+      if (imgUrl) {
+        img.src = imgUrl;
+        img.alt = recipe.title || 'Rezeptbild';
+      } else {
+        img.removeAttribute('src');
+      }
+
+      clearModalVideo();
+      setModalMediaMode(false);
+      updateModalServingsUI();
+
+      document.getElementById('mk-modal-instructions').textContent =
+        recipe.instructions && String(recipe.instructions).trim() !== ''
+          ? recipe.instructions
+          : 'Keine Zubereitungsschritte hinterlegt.';
+
+      const sourceBox = document.getElementById('mk-modal-source');
+      sourceBox.innerHTML = '';
+      if (recipe.source_url && /^https?:\/\//i.test(recipe.source_url)) {
+        const link = document.createElement('a');
+        link.className = 'mk-link';
+        link.href = recipe.source_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = recipe.source_url;
+        sourceBox.appendChild(link);
+      } else {
+        sourceBox.textContent = recipe.external_key || 'Keine Quelle hinterlegt.';
+      }
+
+      document.getElementById('mk-modal-backdrop').classList.add('open');
+    }
+
+    function requestDataFromHost() {
+      if (window.IPS && typeof window.IPS.send === 'function') {
+        try { window.IPS.send('UIRequestData', {}); return; } catch (_) {}
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'UIRequestData' }, '*');
+      }
+    }
+
+    function sendCategoryToHost(recipeId, category) {
+      if (window.IPS && typeof window.IPS.send === 'function') {
+        try { window.IPS.send('UISetCategory', { id: recipeId, category }); return; } catch (_) {}
+      }
+      if (window.parent && window.parent !== window) {
+        window.parent.postMessage({ type: 'UISetCategory', id: recipeId, category }, '*');
+      }
+    }
+
+    function applyPayload(raw) {
+      if (!raw) return;
+      const sig = typeof raw === 'string' ? raw : JSON.stringify(raw);
+      if (sig === state.lastPayloadSignature) return;
+
+      let data = raw;
+      if (typeof raw === 'string') {
+        try { data = JSON.parse(raw); } catch (_) { return; }
+      }
+      if (data && typeof data === 'object' && 'data' in data && !Array.isArray(data.recipes)) {
+        data = data.data;
+      }
+      if (Array.isArray(data)) {
+        state.recipes = data;
+      } else if (data && Array.isArray(data.recipes)) {
+        state.recipes = data.recipes;
+        if (data.imageBaseUrl) state.imageBaseUrl = data.imageBaseUrl;
+        if (Array.isArray(data.categories)) state.categories = sanitizeCategories(data.categories);
+      }
+
+      state.lastPayloadSignature = sig;
+      renderCategoryControls();
+      renderGrid();
+    }
+
+    document.getElementById('mk-modal-video-btn').addEventListener('click', () => {
+      setModalMediaMode(!state.showingVideo);
     });
 
-    loadList();
+    document.getElementById('mk-modal-category').addEventListener('change', (e) => {
+      const recipe = state.activeRecipe;
+      if (!recipe) return;
+      const nextCat = normalizeCategory(e.target.value);
+      recipe.category = nextCat;
+      updateModalServingsUI();
+      renderGrid();
+      sendCategoryToHost(Number(recipe.id || 0), nextCat);
+    });
+
+    document.getElementById('mk-servings-minus').addEventListener('click', () => {
+      state.targetServings = Math.max(1, state.targetServings - 1);
+      updateModalServingsUI();
+    });
+
+    document.getElementById('mk-servings-plus').addEventListener('click', () => {
+      state.targetServings = Math.min(99, state.targetServings + 1);
+      updateModalServingsUI();
+    });
+
+    document.getElementById('mk-servings-reset').addEventListener('click', () => {
+      state.targetServings = state.baseServings;
+      updateModalServingsUI();
+    });
+
+    document.getElementById('mk-search').addEventListener('input', (e) => {
+      state.filter = e.target.value || '';
+      renderGrid();
+    });
+
+    document.getElementById('mk-reload').addEventListener('click', () => {
+      state.lastPayloadSignature = '';
+      requestDataFromHost();
+    });
+
+    document.getElementById('mk-modal-close').addEventListener('click', closeModal);
+
+    document.getElementById('mk-modal-backdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'mk-modal-backdrop') closeModal();
+    });
+
+    window.addEventListener('message', (event) => applyPayload(event.data));
+    window.handleMessage = function (data) { applyPayload(data); };
+
+    window.addEventListener('load', () => {
+      renderCategoryControls();
+      renderGrid();
+      requestDataFromHost();
+    });
   </script>
 </body>
 </html>

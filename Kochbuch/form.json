@@ -27,6 +27,20 @@
       ]
     },
     {
+      "type": "ValidationTextBox",
+      "name": "Categories",
+      "caption": "Kategorien (kommagetrennt)"
+    },
+    {
+      "type": "ExpansionPanel",
+      "caption": "Lokaler Bild-Cache",
+      "expanded": true,
+      "items": [
+        { "type": "ValidationTextBox", "name": "ImageCacheDir", "caption": "Cache-Verzeichnis (Symcon-Host)" },
+        { "type": "ValidationTextBox", "name": "ImageBaseUrl", "caption": "Basis-URL für Bilder" }
+      ]
+    },
+    {
       "type": "ExpansionPanel",
       "caption": "Wartung & Test",
       "expanded": false,
@@ -35,6 +49,11 @@
           "type": "Button",
           "caption": "DB-Verbindung testen",
           "onClick": "echo MK_TestConnection($id) ? 'OK' : 'Fehler';"
+        },
+        {
+          "type": "Button",
+          "caption": "Rezepte neu laden",
+          "onClick": "MK_RefreshRecipes($id);"
         }
       ]
     }
